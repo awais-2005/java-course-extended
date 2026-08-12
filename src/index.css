@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink-700 font-body;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: #EAF1F8;
+    color: #17304F;
+  }
+
+  /* visible keyboard focus everywhere, not just default outline */
+  :focus-visible {
+    outline: 2px solid #26456F;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #E2E5EA;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C9CFD8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .tick-shadow {
+    box-shadow: inset 0 0 0 1px rgba(18, 21, 27, 0.04);
+  }
+}
